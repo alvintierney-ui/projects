@@ -1,12 +1,12 @@
 # Alvin's Projects
 
 A portfolio site for Alvin's projects, hosted free on **GitHub Pages**. Every project has
-its own page, and collaborators can edit any page (or the EMSLink dashboard) directly on
-github.com — the live site updates automatically after every commit.
+its own page, and collaborators can edit any page directly on github.com — the live site
+updates automatically after every commit.
 
 **Live site:** `https://<username>.github.io/<repo-name>/` (once Pages is enabled)
 
-## For collaborators (especially the EMSLink friend)
+## For collaborators
 
 You don't need to install anything to make edits:
 
@@ -21,9 +21,7 @@ You don't need to install anything to make edits:
 |---|---|
 | `index.html` | Home page with the project cards |
 | `projects/emslink.html` | **EMSLink project page — the main page to edit** |
-| `projects/emslink/dashboard.html` | Hosted, editable copy of the EMSLink dashboard UI |
 | `projects/polytrack-ai.html` | PolyTrack AI page |
-| `projects/schoolhub.html` | SchoolHub desktop app + Chrome extension page |
 | `projects/ebay-bot.html` | eBay Views & Watch Bot page |
 | `assets/style.css` | Shared stylesheet (colors, cards, layout) |
 
@@ -40,20 +38,20 @@ You don't need to install anything to make edits:
 - Collector script: https://dark-heart-b031.alvintierney.workers.dev/collector.js
 - Bookmarklet bridge: https://dark-heart-b031.alvintierney.workers.dev/bookmarklet-bridge
 
-The backend source of the `dark-heart-b031` Worker (the storage API) is **not** in this
-repo — only the public front-end files. Editing `projects/emslink/dashboard.html` here
-changes the copy hosted on GitHub Pages, not the Cloudflare Worker. To update the live
-Worker you need access to the Cloudflare account that owns it, or deploy the dashboard
-to your own Worker from these files.
+The source of the `dark-heart-b031` Worker (the dashboard, the collector and the storage
+API) is **not** in this repo — only the public project pages are. Editing
+`projects/emslink.html` here changes the page on GitHub Pages, not the Cloudflare Worker.
+To update the live dashboard you need access to the Cloudflare account that owns the Worker.
 
-No credentials, tokens or personal data are in this repo.
+No credentials, tokens or personal data are in this repo, and the project pages carry no
+sample or placeholder data — every link and number on them is real.
 
 ## Local preview (optional)
 
 ```bash
 git clone <this repo>
 cd <repo-name>
-python -m http.server 8000   # or any static server
+python -m http.server 8000 # or any static server
 # open http://localhost:8000
 ```
 
