@@ -1,6 +1,6 @@
 # Alvin's Projects
 
-Project pages for Alvin's work, served with GitHub Pages.
+Project pages for Alvin's work, served with GitHub Pages: https://alvintierney-ui.github.io/projects/
 
 | File | Page |
 |---|---|
