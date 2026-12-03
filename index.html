@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alvin's Projects</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="index.html">Alvin's <span>Projects</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects/emslink.html">EMSLink</a>
+        <a href="projects/polytrack-ai.html">PolyTrack AI</a>
+        <a href="projects/schoolhub.html">SchoolHub</a>
+        <a href="projects/ebay-bot.html">eBay Bot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Things I build — one page per project.</h1>
+      <p class="lead">A home for my ongoing projects: dashboards, AI experiments, desktop tools and browser extensions. Every project page lives in this GitHub repo, so collaborators can edit any page straight from github.com — the site updates automatically.</p>
+      <div class="badge-row">
+        <span class="badge">Hosted on GitHub Pages</span>
+        <span class="badge">Edit any page via GitHub</span>
+        <span class="badge">Auto-deploys on commit</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <a class="card" href="projects/emslink.html">
+        <span class="tag">Web dashboard</span>
+        <h3>EMSLink</h3>
+        <p>School dashboard for Eastern Mennonite School — scrapes the Blackbaud portal with a bookmarklet / Chrome extension and renders assignments, grades and schedules on a Cloudflare Worker.</p>
+        <div class="edit-hint">✎ Collab-friendly — page + dashboard editable here</div>
+      </a>
+
+      <a class="card" href="projects/polytrack-ai.html">
+        <span class="tag">Reinforcement learning</span>
+        <h3>PolyTrack AI</h3>
+        <p>A Deep Q-Network written from scratch in pure NumPy that learns to drive the game PolyTrack — watching the window, pressing W/A/S/D, and chasing personal-best lap times.</p>
+        <div class="edit-hint">github.com/makafk34-hash/PolyTrackAI</div>
+      </a>
+
+      <a class="card" href="projects/schoolhub.html">
+        <span class="tag">Desktop app + extension</span>
+        <h3>SchoolHub</h3>
+        <p>A C#/WinForms desktop companion for the school portal with auto-login, dashboard overlays and an encrypted credential store, plus a Chrome MV3 extension that collects the same data.</p>
+        <div class="edit-hint">Windows app · Chrome MV3</div>
+      </a>
+
+      <a class="card" href="projects/ebay-bot.html">
+        <span class="tag">Automation</span>
+        <h3>eBay Views &amp; Watch Bot</h3>
+        <p>A Python tool that drives views and watchers on eBay listings — configurable proxies, human-like pacing and per-listing queues.</p>
+        <div class="edit-hint">github.com/FatherCooks/Ebay-Views-Watch-Bot</div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© 2026 Alvin · QuantEdge AI</span>
+      <span>Edit this site on <a href="https://github.com/" id="repo-link">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

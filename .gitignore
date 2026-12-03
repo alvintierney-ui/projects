@@ -1,0 +1,7 @@
+# GitHub Pages static site
+*
+!*.html
+!*.css
+!*.md
+!.gitignore
+
