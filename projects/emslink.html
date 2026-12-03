@@ -21,45 +21,33 @@
 
   <main class="wrap proj">
     <h1>EMSLink</h1>
-    <p class="sub">A live school dashboard for Eastern Mennonite School — assignments, grades and schedule, scraped from the Blackbaud portal and rendered on a Cloudflare Worker.</p>
+    <p class="sub">School dashboard for Eastern Mennonite School (Blackbaud), running on a Cloudflare Worker.</p>
 
     <div class="meta-box">
-      <div class="row"><span class="k">Live dashboard</span><span><a href="https://dark-heart-b031.alvintierney.workers.dev/dashboard">dark-heart-b031.alvintierney.workers.dev/dashboard</a></span></div>
-      <div class="row"><span class="k">Stack</span><span>Cloudflare Worker · vanilla JS dashboard · bookmarklet + Chrome MV3 collector</span></div>
-      <div class="row"><span class="k">Portal source</span><span><a href="https://easternmennonite.myschoolapp.com/app/student?svcid=edu#studentmyday/progress">easternmennonite.myschoolapp.com</a> (Blackbaud)</span></div>
-      <div class="row"><span class="k">Status</span><span style="color:var(--ok)">Live — this page is editable from the repo</span></div>
+      <div class="row"><span class="k">Dashboard</span><span><a href="https://dark-heart-b031.alvintierney.workers.dev/dashboard">dark-heart-b031.alvintierney.workers.dev/dashboard</a></span></div>
+      <div class="row"><span class="k">Collector</span><span><a href="https://dark-heart-b031.alvintierney.workers.dev/collector.js">collector.js</a></span></div>
+      <div class="row"><span class="k">Bridge</span><span><a href="https://dark-heart-b031.alvintierney.workers.dev/bookmarklet-bridge">bookmarklet-bridge</a></span></div>
+      <div class="row"><span class="k">Portal</span><span><a href="https://easternmennonite.myschoolapp.com/app/student?svcid=edu#studentmyday/progress">easternmennonite.myschoolapp.com</a></span></div>
     </div>
 
     <h2>How it works</h2>
     <ul>
-      <li><strong>Collector</strong> — a bookmarklet or the Chrome MV3 extension runs on the school portal page and scrapes the current snapshot of assignments and grades.</li>
-      <li><strong>Bridge</strong> — <a href="https://dark-heart-b031.alvintierney.workers.dev/bookmarklet-bridge">bookmarklet-bridge</a> receives the snapshot from the portal and stores it.</li>
-      <li><strong>Dashboard</strong> — <a href="https://dark-heart-b031.alvintierney.workers.dev/dashboard">the dashboard</a> reads the last snapshot and renders it. Dashboard, collector and bridge all run on the same Worker.</li>
+      <li>A bookmarklet or the Chrome extension runs on the school portal page and collects assignments and grades.</li>
+      <li>It sends them to <code>bookmarklet-bridge</code> on the Worker.</li>
+      <li>The dashboard reads the last snapshot and renders it.</li>
     </ul>
 
-    <div class="callout ok">
-      <strong>✎ For collaborators:</strong> this page is plain HTML in this repo.
-      Edit it on github.com (pencil icon on the file) or by clone + commit — GitHub Pages redeploys automatically.
-    </div>
-
-    <div class="callout">
-      <strong>Note:</strong> the source of the live <code>dark-heart-b031</code> Worker isn't in this repo.
-      The dashboard, the collector and the bridge all run on that Worker, so changing any of them needs
-      access to the Cloudflare account that owns it. This repo only holds the public project pages.
-    </div>
-
-    <h2>How the data works</h2>
-    <p>The dashboard keeps its last snapshot in <code>localStorage</code> in your own browser, so it opens instantly and never talks to a database. A real sync still needs an active school-portal session and the bookmarklet or extension — nothing is stored on a server.</p>
+    <h2>Editing this page</h2>
+    <p>This file is <code>projects/emslink.html</code>. Edit it on github.com or commit a change locally; GitHub Pages redeploys on every push.</p>
 
     <p style="margin-top:34px">
-      <a class="btn" href="https://dark-heart-b031.alvintierney.workers.dev/dashboard">Open live dashboard</a>
+      <a class="btn" href="https://dark-heart-b031.alvintierney.workers.dev/dashboard">Open dashboard</a>
     </p>
   </main>
 
   <footer class="site">
     <div class="wrap">
-      <span>© 2026 Alvin · QuantEdge AI</span>
-      <span><a href="../index.html">← All projects</a></span>
+      <span>© 2026 Alvin</span>
     </div>
   </footer>
 </body>
