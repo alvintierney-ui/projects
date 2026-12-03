@@ -25,10 +25,15 @@
     <p class="sub">Tray tool that puts zero-width spaces on the clipboard, all at once or drip-fed into the focused window.</p>
 
     <div class="meta-box">
-      <div class="row"><span class="k">Stack</span><span>Python, Tkinter, Win32 API</span></div>
+      <div class="row"><span class="k">Stack</span><span>Python, Tkinter, Win32 clipboard API</span></div>
       <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/zero-width-copier">zero-width-copier</a></span></div>
+      <div class="row"><span class="k">Output</span><span>U+200B, sizes and separators</span></div>
     </div>
 
+    <h2>What it does</h2>
+    <p>Writes zero-width spaces to the clipboard as `CF_UNICODETEXT` with `GlobalAlloc`, so Windows owns the memory and the text survives after the program exits. There is no hidden window holding the clipboard.</p>
+    <p>Drip paste refills the clipboard with a small chunk, sends ctrl+V with `SendInput`, and repeats every however many seconds you set, for a set number of rounds or forever. Apps that reject one huge paste still receive the whole string.</p>
+    <p>The window sets the size, picks the separator between characters, and shows the clipboard state and the drip progress.</p>
     <h2>Links</h2>
     <p><a href="https://github.com/alvintierney-ui/zero-width-copier">github.com/alvintierney-ui/zero-width-copier</a></p>
 

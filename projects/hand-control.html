@@ -25,10 +25,15 @@
     <p class="sub">Moves the mouse pointer with your hand using a webcam: MediaPipe landmarks, OpenCV preview, PyAutoGUI to move and click.</p>
 
     <div class="meta-box">
-      <div class="row"><span class="k">Stack</span><span>Python, MediaPipe, OpenCV</span></div>
+      <div class="row"><span class="k">Stack</span><span>Python, MediaPipe, OpenCV, PyAutoGUI</span></div>
       <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/equb-4f6f4dc7-hand-control">equb-4f6f4dc7-hand-control</a></span></div>
+      <div class="row"><span class="k">Based on</span><span><a href="https://github.com/Equb/hand-control">Equb/hand-control</a>, with local changes</span></div>
     </div>
 
+    <h2>What it does</h2>
+    <p>A background thread grabs camera frames so the loop always processes the newest one, MediaPipe finds the hand landmarks, and OpenCV shows the preview.</p>
+    <p>This version is rewritten to fix three problems in the original. The pointer is mapped straight onto an absolute screen position, so it cannot drift. Finger up and down is decided with a hysteresis band and a two-frame debounce, so gestures stop flickering into stray clicks and scrolls. Drag and zoom state are tracked and force-released when the hand leaves the frame, so a mouse button is never stuck down.</p>
+    <p>Cursor moves go through a direct Win32 call, PyAutoGUI's pause is switched off, and ESC in the camera window quits.</p>
     <h2>Links</h2>
     <p><a href="https://github.com/alvintierney-ui/equb-4f6f4dc7-hand-control">github.com/alvintierney-ui/equb-4f6f4dc7-hand-control</a></p>
 

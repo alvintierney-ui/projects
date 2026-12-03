@@ -19,6 +19,7 @@ Project pages for Alvin, served with GitHub Pages: **https://alvintierney-ui.git
 | `index.html` | Home |
 | `projects/*.html` | One page per project |
 | `assets/style.css` | Shared stylesheet |
+| `assets/site.js` | Card reveal and hover glow |
 
 ## Editing
 
@@ -32,3 +33,4 @@ The dashboard code runs on a Cloudflare Worker and is not in this repo.
 - Dashboard: https://dark-heart-b031.alvintierney.workers.dev/dashboard
 - Collector: https://dark-heart-b031.alvintierney.workers.dev/collector.js
 - Bridge: https://dark-heart-b031.alvintierney.workers.dev/bookmarklet-bridge
+- Custom domain: https://neptis-x.com

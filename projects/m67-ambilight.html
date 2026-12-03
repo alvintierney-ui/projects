@@ -25,10 +25,16 @@
     <p class="sub">Maps a USB keyboard's RGB backlight to the average colour and brightness of the screen, live, with a short fade on scene changes.</p>
 
     <div class="meta-box">
-      <div class="row"><span class="k">Stack</span><span>Python, PyInstaller</span></div>
+      <div class="row"><span class="k">Stack</span><span>Python, Pillow, hidapi, PyInstaller</span></div>
       <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/m67-ambilight">m67-ambilight</a></span></div>
+      <div class="row"><span class="k">Hardware</span><span>M67 JadeStone keyboard over USB</span></div>
     </div>
 
+    <h2>What it does</h2>
+    <p>Grabs the screen about 45 times a second with Pillow, averages the whole frame into one colour in PIL's C code, and streams it to the keyboard over VIA raw HID with hidapi. Brightness is sent 1:1 with the screen's, so a dark scene dims the backlight instead of glowing.</p>
+    <p>Under VIA, the custom channel remembers its colour but not its brightness once the keyboard reboots, so the program re-sends the saved brightness on launch. Closing the window restores the keyboard's original lighting.</p>
+    <p>There are no settings to fill in: it syncs on launch, fades between colours, and writes `ambilight.log` next to the exe, because `pythonw` has no console.</p>
+    <p>The keyboard has to be on a USB cable. The 2.4 GHz dongle and Bluetooth do not support VIA raw HID.</p>
     <h2>Links</h2>
     <p><a href="https://github.com/alvintierney-ui/m67-ambilight">github.com/alvintierney-ui/m67-ambilight</a></p>
 

@@ -25,10 +25,15 @@
     <p class="sub">Windows app that rewrites machine-drafted text into natural writing, using free OpenRouter models with retry and failover.</p>
 
     <div class="meta-box">
-      <div class="row"><span class="k">Stack</span><span>Python, web UI</span></div>
+      <div class="row"><span class="k">Stack</span><span>Python, HTML/CSS/JS UI</span></div>
       <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/humanize-pro">humanize-pro</a></span></div>
+      <div class="row"><span class="k">Providers</span><span>OpenRouter, OpenAI, Anthropic, Gemini, Ollama and 12 more</span></div>
     </div>
 
+    <h2>What it does</h2>
+    <p>Each intensity is a number of full language-model passes over the text: Subtle is one light edit, Balanced adds a restructuring pass and a line edit, Aggressive re-authors the text and finishes with a voice pass. The prompts enforce meaning preservation, a banned-phrase list, mixed sentence lengths and structural rewriting, with no detector-targeting language.</p>
+    <p>Long text is chunked on paragraph boundaries at about 6,000 characters, and a paragraph that is longer than a chunk is split on sentence and word boundaries rather than sent in one call.</p>
+    <p>OpenRouter free models share one quota pool, so reasoning is switched off, rate limits and overloads are retried, and a model that comes back empty, truncated or full of its own thinking is skipped for the next one. The free model list is discovered from the provider and cached for six hours. 17 providers are built in, including local Ollama and LM Studio.</p>
     <h2>Links</h2>
     <p><a href="https://github.com/alvintierney-ui/humanize-pro">github.com/alvintierney-ui/humanize-pro</a></p>
 

@@ -22,13 +22,19 @@
 
   <main class="wrap proj">
     <h1>PolyTrack AI</h1>
-    <p class="sub">A Deep Q-Network written from scratch in NumPy that plays the racing game PolyTrack: it watches the game window and sends W/A/S/D.</p>
+    <p class="sub">A Deep Q-Network written from scratch in NumPy that drives PolyTrack, with a game environment and a C# cockpit for running five games at once.</p>
 
     <div class="meta-box">
-      <div class="row"><span class="k">Stack</span><span>Python, NumPy, C#</span></div>
+      <div class="row"><span class="k">Stack</span><span>Python, NumPy, C# / WebView2</span></div>
       <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/poly-track-ai">poly-track-ai</a></span></div>
+      <div class="row"><span class="k">Language</span><span>Python, plus a C# cockpit</span></div>
     </div>
 
+    <h2>What it does</h2>
+    <p>The learner is a Deep Q-Network written from scratch in NumPy: a multi-layer perceptron with hand-written backprop, Huber loss and Adam, plus a replay buffer, epsilon-greedy policy and Double DQN targets. It captures the PolyTrack window, sends W/A/S/D, and trains on the reward.</p>
+    <p>Around the learner there is a game environment that launches and tiles up to five game windows, vehicle state from optical flow or read straight out of game memory, a training loop with CSV metrics and checkpoints, and a greedy `watch.py` that drives a saved checkpoint.</p>
+    <p>Two small programs keep the maths honest: `fake_env.py` is a slippery-chain game that proves the DQN learns, and `gradcheck.py` is a finite-difference check of the backprop.</p>
+    <p>A native C# / WebView2 cockpit runs a grid of PolyTrack panes and starts and stops training through their TCP servers. An early build of the training dashboard is in `site/` as a Cloudflare Worker; it is not deployed.</p>
     <h2>Links</h2>
     <p><a href="https://github.com/alvintierney-ui/poly-track-ai">github.com/alvintierney-ui/poly-track-ai</a></p>
 
