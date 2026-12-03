@@ -1,6 +1,6 @@
 # Alvin's Projects
 
-Project pages for Alvin, served with GitHub Pages: **https://alvintierney-ui.github.io/projects/**
+Eight project pages for Alvin, served with GitHub Pages: **https://alvintierney-ui.github.io/projects/**
 
 | Page | Repo |
 |---|---|
@@ -11,6 +11,7 @@ Project pages for Alvin, served with GitHub Pages: **https://alvintierney-ui.git
 | [Zero-Width Copier](projects/zero-width-copier.html) | https://github.com/alvintierney-ui/zero-width-copier |
 | [HumanizePro](projects/humanize-pro.html) | https://github.com/alvintierney-ui/humanize-pro |
 | [eBay View Bot](projects/ebay-view-bot.html) | https://github.com/alvintierney-ui/ebay-view-bot |
+| [Car Mode](projects/car-mode.html) | https://github.com/alvintierney-ui/car-mode |
 
 ## Files
 
