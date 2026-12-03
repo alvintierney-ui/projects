@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EMSLink — Alvin's Projects</title>
+  <meta name="description" content="School dashboard for Eastern Mennonite School. A bookmarklet pulls assignments and grades from the Blackbaud portal; a Cloudflare Worker stores and renders them.">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -26,19 +27,18 @@
 
     <div class="meta-box">
       <div class="row"><span class="k">Stack</span><span>Cloudflare Worker, JavaScript, Chrome MV3</span></div>
-      <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/projects">projects</a></span></div>
+      <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/projects">alvintierney-ui/projects</a></span></div>
       <div class="row"><span class="k">Live</span><span><a href="https://neptis-x.com">neptis-x.com</a></span></div>
     </div>
 
     <h2>How it works</h2>
-    <p>A bookmarklet re-sends the school portal's own requests (feed, term, grade and course endpoints) so nothing has to be stored, then posts the result to the Worker. It learns each feed as you visit it, and the dashboard lists every page it read under "Where this came from" so an empty page is easy to spot.</p>
-    <p>The data is kept in Cloudflare KV: assignments with due dates and submission state, current grades per course, and the term list. The dashboard has live classes, due-soon and today views.</p>
-    <h2>Links</h2>
-    <p><a href="https://github.com/alvintierney-ui/projects">github.com/alvintierney-ui/projects</a></p>
-    <h2>Links</h2>
-    <p>Dashboard: <a href="https://dark-heart-b031.alvintierney.workers.dev/dashboard">dark-heart-b031.alvintierney.workers.dev/dashboard</a></p>
-
-    <p style="margin-top:30px"><a class="btn" href="https://github.com/alvintierney-ui/projects">View the site repo</a></p>
+    <p>The portal spreads the same work across several views, and each view has its own feed. A bookmarklet re-sends the portal's own requests from your logged-in tab (feed, term, grade and course endpoints), so nothing has to be stored and no password is handled, then posts the result to the Worker.</p>
+    <p>It learns each feed the first time you visit that view, so one click covers every view afterwards. The dashboard lists each feed it read under "Where this came from", which makes an empty or renamed endpoint easy to spot.</p>
+    <p>The Worker keeps assignments with due dates and submission state, current grades per course and the term list in Cloudflare KV, and renders live classes, due-soon and today views.</p>
+    <h2>Run it</h2>
+    <p>Open <a href="https://neptis-x.com">neptis-x.com</a>, drag the sync button to your bookmarks bar, open your school portal and click it. Show the bookmarks bar in Chrome with Ctrl+Shift+B.</p>
+    <p style="margin-top:34px"><a class="btn" href="https://github.com/alvintierney-ui/projects">View on GitHub</a>
+      <a class="ghost-link" href="../index.html">Back to all projects</a></p>
   </main>
 
   <footer class="site">

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>M67 Ambilight — Alvin's Projects</title>
+  <meta name="description" content="Maps an M67 keyboard's RGB backlight to the average screen colour and brightness, about 45 times a second over VIA raw HID.">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -22,23 +23,23 @@
 
   <main class="wrap proj">
     <h1>M67 Ambilight</h1>
-    <p class="sub">Maps a USB keyboard's RGB backlight to the average colour and brightness of the screen, live, with a short fade on scene changes.</p>
+    <p class="sub">Maps an M67 keyboard's RGB backlight to the average screen colour and brightness, about 45 times a second over VIA raw HID.</p>
 
     <div class="meta-box">
       <div class="row"><span class="k">Stack</span><span>Python, Pillow, hidapi, PyInstaller</span></div>
-      <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/m67-ambilight">m67-ambilight</a></span></div>
-      <div class="row"><span class="k">Hardware</span><span>M67 JadeStone keyboard over USB</span></div>
+      <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/m67-ambilight">alvintierney-ui/m67-ambilight</a></span></div>
+      <div class="row"><span class="k">Hardware</span><span>M67 JadeStone keyboard on a USB cable</span></div>
     </div>
 
-    <h2>What it does</h2>
-    <p>Grabs the screen about 45 times a second with Pillow, averages the whole frame into one colour in PIL's C code, and streams it to the keyboard over VIA raw HID with hidapi. Brightness is sent 1:1 with the screen's, so a dark scene dims the backlight instead of glowing.</p>
-    <p>Under VIA, the custom channel remembers its colour but not its brightness once the keyboard reboots, so the program re-sends the saved brightness on launch. Closing the window restores the keyboard's original lighting.</p>
-    <p>There are no settings to fill in: it syncs on launch, fades between colours, and writes `ambilight.log` next to the exe, because `pythonw` has no console.</p>
-    <p>The keyboard has to be on a USB cable. The 2.4 GHz dongle and Bluetooth do not support VIA raw HID.</p>
-    <h2>Links</h2>
-    <p><a href="https://github.com/alvintierney-ui/m67-ambilight">github.com/alvintierney-ui/m67-ambilight</a></p>
-
-    <p style="margin-top:30px"><a class="btn" href="https://github.com/alvintierney-ui/m67-ambilight">View on GitHub</a></p>
+    <h2>How it works</h2>
+    <p>Pillow grabs the screen about 45 times a second and averages the whole frame into one colour inside PIL's C code, so Python only ever sees the final average. The colour and a brightness level are streamed to the keyboard over VIA raw HID with hidapi.</p>
+    <p>Brightness is sent 1:1 with the screen's, so a dark scene dims the backlight instead of glowing, and letterboxed video ignores the black bars. Scene changes fade over about 0.3 s, while hard cuts snap. Under VIA the custom channel does not remember brightness across a keyboard reboot, so the app re-sends the saved value on launch.</p>
+    <p>Closing the window restores the keyboard's original lighting. The keyboard has to be on a USB cable: the 2.4 GHz dongle and Bluetooth do not expose the lighting controls.</p>
+    <h2>Run it</h2>
+    <pre><code>M67 Ambilight.exe</code></pre>
+    <p>There is no install step and nothing to configure. To build from source, run the PyInstaller spec against <code>ambilight.py</code> with <code>hidapi</code>, <code>Pillow</code> and <code>tkinter</code> installed.</p>
+    <p style="margin-top:34px"><a class="btn" href="https://github.com/alvintierney-ui/m67-ambilight">View on GitHub</a>
+      <a class="ghost-link" href="../index.html">Back to all projects</a></p>
   </main>
 
   <footer class="site">

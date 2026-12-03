@@ -111,6 +111,18 @@ header.site nav a.more { color: var(--text); }
 .btn::after { content: '→'; transition: transform .3s var(--ease); }
 .btn:hover::after { transform: translateX(4px); }
 
+.proj pre {
+  background: #0b0c0f; border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 18px; overflow-x: auto; margin: 0 0 22px;
+  font-size: .86rem; line-height: 1.7; color: #dfe2e8;
+}
+.proj pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.proj .sub { margin-bottom: 30px; }
+.proj h2:first-of-type { margin-top: 34px; }
+.ghost-link { display: inline-block; margin-left: 18px; color: var(--muted); font-size: .93rem; border-bottom: 1px solid transparent; transition: color .25s var(--ease), border-color .25s var(--ease); }
+.ghost-link:hover { color: var(--text); border-color: var(--border); }
+.repo-note { color: var(--muted); font-size: .9rem; margin: -34px 0 70px; }
+
 footer.site { border-top: 1px solid var(--border); padding: 26px 0 44px; color: var(--muted); font-size: .88rem; }
 footer.site .wrap { display: flex; gap: 20px; flex-wrap: wrap; justify-content: space-between; }
 footer.site a { color: var(--muted); transition: color .25s var(--ease); }

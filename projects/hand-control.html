@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hand Control — Alvin's Projects</title>
+  <meta name="description" content="Drives the mouse pointer with your hand over a webcam: MediaPipe landmarks, an OpenCV preview, and PyAutoGUI for moves and clicks.">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -22,22 +23,23 @@
 
   <main class="wrap proj">
     <h1>Hand Control</h1>
-    <p class="sub">Moves the mouse pointer with your hand using a webcam: MediaPipe landmarks, OpenCV preview, PyAutoGUI to move and click.</p>
+    <p class="sub">Drives the mouse pointer with your hand over a webcam: MediaPipe landmarks, an OpenCV preview, and PyAutoGUI for moves and clicks.</p>
 
     <div class="meta-box">
       <div class="row"><span class="k">Stack</span><span>Python, MediaPipe, OpenCV, PyAutoGUI</span></div>
-      <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/equb-4f6f4dc7-hand-control">equb-4f6f4dc7-hand-control</a></span></div>
+      <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/equb-4f6f4dc7-hand-control">alvintierney-ui/equb-4f6f4dc7-hand-control</a></span></div>
       <div class="row"><span class="k">Based on</span><span><a href="https://github.com/Equb/hand-control">Equb/hand-control</a>, with local changes</span></div>
     </div>
 
-    <h2>What it does</h2>
-    <p>A background thread grabs camera frames so the loop always processes the newest one, MediaPipe finds the hand landmarks, and OpenCV shows the preview.</p>
-    <p>This version is rewritten to fix three problems in the original. The pointer is mapped straight onto an absolute screen position, so it cannot drift. Finger up and down is decided with a hysteresis band and a two-frame debounce, so gestures stop flickering into stray clicks and scrolls. Drag and zoom state are tracked and force-released when the hand leaves the frame, so a mouse button is never stuck down.</p>
-    <p>Cursor moves go through a direct Win32 call, PyAutoGUI's pause is switched off, and ESC in the camera window quits.</p>
-    <h2>Links</h2>
-    <p><a href="https://github.com/alvintierney-ui/equb-4f6f4dc7-hand-control">github.com/alvintierney-ui/equb-4f6f4dc7-hand-control</a></p>
-
-    <p style="margin-top:30px"><a class="btn" href="https://github.com/alvintierney-ui/equb-4f6f4dc7-hand-control">View on GitHub</a></p>
+    <h2>How it works</h2>
+    <p>A background thread grabs camera frames so the loop always processes the newest one, MediaPipe finds the hand landmarks, and OpenCV draws the preview. PyAutoGUI moves the pointer and synthesises clicks.</p>
+    <p>This version fixes three problems in the original. The pointer is mapped straight onto an absolute screen position, like a touchscreen, so it cannot accumulate drift. Finger up and down is decided with a hysteresis band scaled to hand size plus a two-frame debounce, so gestures stop flickering into stray clicks. Drag and zoom state are tracked and force-released when the hand leaves the frame, so a mouse button is never left held down.</p>
+    <p>Cursor moves use a direct Win32 call instead of PyAutoGUI's interpolated moves, and ESC in the camera window quits.</p>
+    <h2>Run it</h2>
+    <pre><code>pip install -r requirements.txt
+python app.py</code></pre>
+    <p style="margin-top:34px"><a class="btn" href="https://github.com/alvintierney-ui/equb-4f6f4dc7-hand-control">View on GitHub</a>
+      <a class="ghost-link" href="../index.html">Back to all projects</a></p>
   </main>
 
   <footer class="site">

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Mode — Alvin's Projects</title>
+  <meta name="description" content="One toggle that caps a Windows laptop's power draw while it is charging, and leaves the battery plan alone.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="../index.html">Alvin's <span>Projects</span></a>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects/emslink.html">EMSLink</a>
+        <a href="../projects/poly-track-ai.html">PolyTrack AI</a>
+        <a href="../projects/m67-ambilight.html">M67 Ambilight</a>
+        <a href="../index.html#all" class="more">More</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap proj">
+    <h1>Car Mode</h1>
+    <p class="sub">One toggle that caps a Windows laptop's power draw while it is charging, and leaves the battery plan alone.</p>
+
+    <div class="meta-box">
+      <div class="row"><span class="k">Stack</span><span>PowerShell, Windows power plans</span></div>
+      <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/car-mode">alvintierney-ui/car-mode</a></span></div>
+      <div class="row"><span class="k">Requires</span><span>Windows, PowerShell 5.1 or newer</span></div>
+    </div>
+
+    <h2>How it works</h2>
+    <p>On makes a copy of the current power plan and caps only the plugged-in side: 40% maximum processor state, performance boost off, 5% minimum processor state, maximum PCIe and Wi-Fi power saving, and screen brightness capped at 40%.</p>
+    <p>The battery side of the plan is copied unchanged, so on battery the machine behaves exactly as before and Windows swaps the cap in and out as you plug and unplug. A hidden watcher dims the screen when the charger goes in and restores it when it comes out.</p>
+    <p>Off returns to the original plan and deletes the copy. A Startup shortcut runs Off at every logon, so nothing survives a reboot, and if a run is interrupted or the copy is deleted by hand the next toggle cleans up instead of stacking plans.</p>
+    <h2>Run it</h2>
+    <pre><code>powershell -File CarMode.ps1              # toggle
+powershell -File CarMode.ps1 -Mode On
+powershell -File CarMode.ps1 -Mode Status
+powershell -File CarMode.ps1 -Percent 30  # stronger cap</code></pre>
+    <p style="margin-top:34px"><a class="btn" href="https://github.com/alvintierney-ui/car-mode">View on GitHub</a>
+      <a class="ghost-link" href="../index.html">Back to all projects</a></p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© 2026 Alvin</span>
+      <span><a href="https://github.com/alvintierney-ui">github.com/alvintierney-ui</a></span>
+    </div>
+  </footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

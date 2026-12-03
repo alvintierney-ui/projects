@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>eBay View Bot — Alvin's Projects</title>
+  <meta name="description" content="Windows app that drives views and watchers on eBay listings, with proxy rotation and its own queue.">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -22,20 +23,26 @@
 
   <main class="wrap proj">
     <h1>eBay View Bot</h1>
-    <p class="sub">Python tool that drives views and watchers on eBay listings, with configurable pacing and a per-listing queue.</p>
+    <p class="sub">Windows app that drives views and watchers on eBay listings, with proxy rotation and its own queue.</p>
 
     <div class="meta-box">
-      <div class="row"><span class="k">Stack</span><span>Python</span></div>
-      <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/ebay-view-bot">ebay-view-bot</a></span></div>
-      <div class="row"><span class="k">Binary</span><span>14.0 MB Windows exe</span></div>
+      <div class="row"><span class="k">Stack</span><span>Python, Tkinter, curl_cffi</span></div>
+      <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/ebay-view-bot">alvintierney-ui/ebay-view-bot</a></span></div>
+      <div class="row"><span class="k">Build</span><span>PyInstaller, 14 MB exe</span></div>
     </div>
 
-    <h2>Status</h2>
-    <p>The Python source is not in the repo yet, and nothing from the install folder is committed: it holds proxy lists, session data and per-listing state.</p>
-    <h2>Links</h2>
-    <p><a href="https://github.com/alvintierney-ui/ebay-view-bot">github.com/alvintierney-ui/ebay-view-bot</a></p>
+    <h2>How it works</h2>
+    <p>Enter a listing URL, pick a views count and a mode, and send. The job runner keeps a per-listing queue and session state, so a run can be stopped and resumed.</p>
+    <p>Requests go through a pool of proxies with rotation and a health check that drops dead endpoints, and the transport uses <code>curl_cffi</code> with real Chrome and Firefox TLS fingerprints, because plain <code>requests</code> is refused at eBay's edge. The proxy harvester pulls public lists and probes them before they are used.</p>
+    <p>Proxy lists, session cookies and logs are local runtime state and are not in the repo.</p>
+    <h2>Run it</h2>
+    <pre><code>pip install -r requirements.txt
+python app.py
 
-    <p style="margin-top:30px"><a class="btn" href="https://github.com/alvintierney-ui/ebay-view-bot">View on GitHub</a></p>
+powershell -File build.ps1   # build the exe</code></pre>
+    <p>Copy the example files in <code>Config/</code> to <code>proxies.txt</code> and <code>sessions.txt</code> and fill them in. Only point this at listings and accounts you own.</p>
+    <p style="margin-top:34px"><a class="btn" href="https://github.com/alvintierney-ui/ebay-view-bot">View on GitHub</a>
+      <a class="ghost-link" href="../index.html">Back to all projects</a></p>
   </main>
 
   <footer class="site">
