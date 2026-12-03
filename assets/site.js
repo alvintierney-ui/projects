@@ -1,14 +1,21 @@
 (function () {
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduce) {
+    cards.forEach(function (c) { c.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.01, rootMargin: '100px 0px' });
+    cards.forEach(function (c, i) {
+      c.style.transitionDelay = Math.min(i * 55, 380) + 'ms';
+      io.observe(c);
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  document.querySelectorAll('.card').forEach(function (c, i) {
-    c.style.transitionDelay = Math.min(i * 60, 420) + 'ms';
-    io.observe(c);
-  });
-  document.querySelectorAll('.card').forEach(function (card) {
+    setTimeout(function () { cards.forEach(function (c) { c.classList.add('in'); }); }, 1200);
+  }
+  cards.forEach(function (card) {
     card.addEventListener('pointermove', function (ev) {
       var r = card.getBoundingClientRect();
       card.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100) + '%');
