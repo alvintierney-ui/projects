@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolyTrack AI — Alvin's Projects</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="../index.html">Alvin's <span>Projects</span></a>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="emslink.html">EMSLink</a>
+        <a href="polytrack-ai.html">PolyTrack AI</a>
+        <a href="ebay-bot.html">eBay Bot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap proj">
+    <h1>PolyTrack AI</h1>
+    <p class="sub">A reinforcement learner that drives the desktop game PolyTrack — a Deep Q-Network written from scratch in pure NumPy, no ML frameworks.</p>
+
+    <div class="meta-box">
+      <div class="row"><span class="k">Repo</span><span><a href="https://github.com/makafk34-hash/PolyTrackAI">github.com/makafk34-hash/PolyTrackAI</a></span></div>
+      <div class="row"><span class="k">Stack</span><span>Python (NumPy DQN, hand-written backprop, Adam) · C#/WebView2 "Cockpit" · Cloudflare Worker progress dashboard</span></div>
+      <div class="row"><span class="k">Status</span><span>Active — training on a one-turn test track, chasing PB times</span></div>
+    </div>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>Watches the PolyTrack game window and presses <strong>W/A/S/D</strong> to drive.</li>
+      <li>Deep Q-Network with hand-written backprop, Huber loss and Adam/SGD — every tunable lives in <code>config.py</code>.</li>
+      <li>A native Windows <strong>Cockpit</strong> app runs a grid of PolyTrack panes and trains them in parallel.</li>
+      <li>A dashboard site mirrors training progress; checkpoints (`.npz`) and metrics CSVs land in <code>data/</code>.</li>
+    </ul>
+
+    <p style="margin-top:34px"><a class="btn" href="https://github.com/makafk34-hash/PolyTrackAI">View on GitHub</a></p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© 2026 Alvin · QuantEdge AI</span>
+      <span><a href="../index.html">← All projects</a></span>
+    </div>
+  </footer>
+</body>
+</html>

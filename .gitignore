@@ -4,4 +4,4 @@
 !*.css
 !*.md
 !.gitignore
-
+!/.nojekyll
