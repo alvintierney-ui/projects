@@ -10,7 +10,6 @@ Project pages for Alvin, served with GitHub Pages: **https://alvintierney-ui.git
 | [Hand Control](projects/hand-control.html) | https://github.com/alvintierney-ui/equb-4f6f4dc7-hand-control |
 | [Zero-Width Copier](projects/zero-width-copier.html) | https://github.com/alvintierney-ui/zero-width-copier |
 | [HumanizePro](projects/humanize-pro.html) | https://github.com/alvintierney-ui/humanize-pro |
-| [FurryForge](projects/furryforge.html) | https://github.com/alvintierney-ui/furryforge |
 | [eBay View Bot](projects/ebay-view-bot.html) | https://github.com/alvintierney-ui/ebay-view-bot |
 
 ## Files
