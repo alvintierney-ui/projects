@@ -12,42 +12,34 @@
       <a class="logo" href="../index.html">Alvin's <span>Projects</span></a>
       <nav>
         <a href="../index.html">Home</a>
-        <a href="emslink.html">EMSLink</a>
-        <a href="polytrack-ai.html">PolyTrack AI</a>
-        <a href="ebay-bot.html">eBay Bot</a>
+        <a href="../projects/emslink.html">EMSLink</a>
+        <a href="../projects/poly-track-ai.html">PolyTrack AI</a>
+        <a href="../projects/m67-ambilight.html">M67 Ambilight</a>
+        <a href="../index.html#all" class="more">More</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap proj">
     <h1>EMSLink</h1>
-    <p class="sub">School dashboard for Eastern Mennonite School (Blackbaud), running on a Cloudflare Worker.</p>
+    <p class="sub">School dashboard for Eastern Mennonite School. A bookmarklet or Chrome extension collects assignments and grades from the Blackbaud portal; a Cloudflare Worker renders them.</p>
 
     <div class="meta-box">
-      <div class="row"><span class="k">Dashboard</span><span><a href="https://dark-heart-b031.alvintierney.workers.dev/dashboard">dark-heart-b031.alvintierney.workers.dev/dashboard</a></span></div>
-      <div class="row"><span class="k">Collector</span><span><a href="https://dark-heart-b031.alvintierney.workers.dev/collector.js">collector.js</a></span></div>
-      <div class="row"><span class="k">Bridge</span><span><a href="https://dark-heart-b031.alvintierney.workers.dev/bookmarklet-bridge">bookmarklet-bridge</a></span></div>
-      <div class="row"><span class="k">Portal</span><span><a href="https://easternmennonite.myschoolapp.com/app/student?svcid=edu#studentmyday/progress">easternmennonite.myschoolapp.com</a></span></div>
+      <div class="row"><span class="k">Stack</span><span>Cloudflare Worker, JavaScript, Chrome MV3</span></div>
+      <div class="row"><span class="k">Repo</span><span><a href="https://github.com/alvintierney-ui/projects">projects</a></span></div>
     </div>
 
-    <h2>How it works</h2>
-    <ul>
-      <li>A bookmarklet or the Chrome extension runs on the school portal page and collects assignments and grades.</li>
-      <li>It sends them to <code>bookmarklet-bridge</code> on the Worker.</li>
-      <li>The dashboard reads the last snapshot and renders it.</li>
-    </ul>
+    <h2>Links</h2>
+    <p><a href="https://github.com/alvintierney-ui/projects">github.com/alvintierney-ui/projects</a></p>
+    <p>Live dashboard: <a href="https://dark-heart-b031.alvintierney.workers.dev/dashboard">dark-heart-b031.alvintierney.workers.dev/dashboard</a></p>
 
-    <h2>Editing this page</h2>
-    <p>This file is <code>projects/emslink.html</code>. Edit it on <a href="https://github.com/alvintierney-ui/projects/blob/main/projects/emslink.html">github.com</a> or commit a change locally; GitHub Pages redeploys on every push.</p>
-
-    <p style="margin-top:34px">
-      <a class="btn" href="https://dark-heart-b031.alvintierney.workers.dev/dashboard">Open dashboard</a>
-    </p>
+    <p style="margin-top:30px"><a class="btn" href="https://github.com/alvintierney-ui/projects">View on GitHub</a></p>
   </main>
 
   <footer class="site">
     <div class="wrap">
       <span>© 2026 Alvin</span>
+      <span><a href="https://github.com/alvintierney-ui">github.com/alvintierney-ui</a></span>
     </div>
   </footer>
 </body>

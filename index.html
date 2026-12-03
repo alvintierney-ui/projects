@@ -13,8 +13,9 @@
       <nav>
         <a href="index.html">Home</a>
         <a href="projects/emslink.html">EMSLink</a>
-        <a href="projects/polytrack-ai.html">PolyTrack AI</a>
-        <a href="projects/ebay-bot.html">eBay Bot</a>
+        <a href="projects/poly-track-ai.html">PolyTrack AI</a>
+        <a href="projects/m67-ambilight.html">M67 Ambilight</a>
+        <a href="index.html#all" class="more">More</a>
       </nav>
     </div>
   </header>
@@ -22,26 +23,49 @@
   <main class="wrap">
     <section class="hero">
       <h1>Projects</h1>
-      <p class="lead">One page per project. Each page is a plain HTML file in this repo, so it can be edited straight from github.com.</p>
+      <p class="lead">Eight things I have built, with the source on GitHub. Each page is a plain HTML file in this repo.</p>
     </section>
 
-    <div class="grid">
+    <div class="grid" id="all">
       <a class="card" href="projects/emslink.html">
         <span class="tag">Web dashboard</span>
         <h3>EMSLink</h3>
-        <p>School dashboard for Eastern Mennonite School. Scrapes the Blackbaud portal with a bookmarklet or Chrome extension and renders it on a Cloudflare Worker.</p>
+        <p>School dashboard for Eastern Mennonite School. The data comes from the Blackbaud portal and is rendered on a Cloudflare Worker.</p>
       </a>
-
-      <a class="card" href="projects/polytrack-ai.html">
+      <a class="card" href="projects/poly-track-ai.html">
         <span class="tag">Reinforcement learning</span>
         <h3>PolyTrack AI</h3>
-        <p>A Deep Q-Network written from scratch in NumPy that plays PolyTrack.</p>
+        <p>A Deep Q-Network written from scratch in NumPy that plays the racing game PolyTrack: it watches the game window and sends W/A/S/D.</p>
       </a>
-
-      <a class="card" href="projects/ebay-bot.html">
+      <a class="card" href="projects/m67-ambilight.html">
+        <span class="tag">Windows app</span>
+        <h3>M67 Ambilight</h3>
+        <p>Maps a USB keyboard's RGB backlight to the average colour and brightness of the screen, live, with a short fade on scene changes.</p>
+      </a>
+      <a class="card" href="projects/hand-control.html">
+        <span class="tag">Computer vision</span>
+        <h3>Hand Control</h3>
+        <p>Moves the mouse pointer with your hand using a webcam: MediaPipe landmarks, OpenCV preview, PyAutoGUI to move and click.</p>
+      </a>
+      <a class="card" href="projects/zero-width-copier.html">
+        <span class="tag">Windows utility</span>
+        <h3>Zero-Width Copier</h3>
+        <p>Tray tool that puts zero-width spaces on the clipboard, all at once or drip-fed into the focused window.</p>
+      </a>
+      <a class="card" href="projects/humanize-pro.html">
+        <span class="tag">Desktop app</span>
+        <h3>HumanizePro</h3>
+        <p>Windows app that rewrites machine-drafted text into natural writing, using free OpenRouter models with retry and failover.</p>
+      </a>
+      <a class="card" href="projects/furryforge.html">
+        <span class="tag">Local image generation</span>
+        <h3>FurryForge</h3>
+        <p>A local image-generation workspace: a Python app, a Rust backend and a model manager for downloading and verifying checkpoints.</p>
+      </a>
+      <a class="card" href="projects/ebay-view-bot.html">
         <span class="tag">Automation</span>
-        <h3>eBay Views &amp; Watch Bot</h3>
-        <p>A Python tool for driving views and watchers on eBay listings.</p>
+        <h3>eBay View Bot</h3>
+        <p>Python tool that drives views and watchers on eBay listings, with configurable pacing and a per-listing queue.</p>
       </a>
     </div>
   </main>
@@ -49,6 +73,7 @@
   <footer class="site">
     <div class="wrap">
       <span>© 2026 Alvin</span>
+      <span><a href="https://github.com/alvintierney-ui">github.com/alvintierney-ui</a></span>
     </div>
   </footer>
 </body>

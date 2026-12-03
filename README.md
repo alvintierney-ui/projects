@@ -1,13 +1,24 @@
 # Alvin's Projects
 
-Project pages for Alvin's work, served with GitHub Pages: https://alvintierney-ui.github.io/projects/
+Project pages for Alvin, served with GitHub Pages: **https://alvintierney-ui.github.io/projects/**
+
+| Page | Repo |
+|---|---|
+| [EMSLink](projects/emslink.html) | https://github.com/alvintierney-ui/projects (this repo) |
+| [PolyTrack AI](projects/poly-track-ai.html) | https://github.com/alvintierney-ui/poly-track-ai |
+| [M67 Ambilight](projects/m67-ambilight.html) | https://github.com/alvintierney-ui/m67-ambilight |
+| [Hand Control](projects/hand-control.html) | https://github.com/alvintierney-ui/equb-4f6f4dc7-hand-control |
+| [Zero-Width Copier](projects/zero-width-copier.html) | https://github.com/alvintierney-ui/zero-width-copier |
+| [HumanizePro](projects/humanize-pro.html) | https://github.com/alvintierney-ui/humanize-pro |
+| [FurryForge](projects/furryforge.html) | https://github.com/alvintierney-ui/furryforge |
+| [eBay View Bot](projects/ebay-view-bot.html) | https://github.com/alvintierney-ui/ebay-view-bot |
+
+## Files
 
 | File | Page |
 |---|---|
 | `index.html` | Home |
-| `projects/emslink.html` | EMSLink |
-| `projects/polytrack-ai.html` | PolyTrack AI |
-| `projects/ebay-bot.html` | eBay Views & Watch Bot |
+| `projects/*.html` | One page per project |
 | `assets/style.css` | Shared stylesheet |
 
 ## Editing
@@ -17,8 +28,8 @@ GitHub Pages redeploys automatically. No build step.
 
 ## EMSLink
 
+The dashboard code runs on a Cloudflare Worker and is not in this repo.
+
 - Dashboard: https://dark-heart-b031.alvintierney.workers.dev/dashboard
 - Collector: https://dark-heart-b031.alvintierney.workers.dev/collector.js
 - Bridge: https://dark-heart-b031.alvintierney.workers.dev/bookmarklet-bridge
-
-The Worker source is not in this repo, only the public pages.
